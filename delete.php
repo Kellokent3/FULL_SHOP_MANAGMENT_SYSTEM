@@ -1,17 +1,19 @@
 <?php
-$db = mysqli_connect('localhost', 'root', '', 'inventorymanagement');
-if (mysqli_connect_errno()) {
-    echo "Failed to connect to MySQL: " . mysqli_connect_error();
-}
-?>
-<?php
+include 'config.php';
 
-if (isset($_GET['id'])) {
-
-    $result = mysqli_query($db, "DELETE FROM product WHERE product_id=" . $_GET['id']);
-    if ($result == true)
-        echo "sucess";
-    header("Location:table.php");
+// Check if user is logged in
+if (!isset($_SESSION['loggedin'])) {
+    header("location: login.php");
+    exit();
 }
 
+$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+if ($id > 0) {
+    $sql = "DELETE FROM product WHERE product_id = $id";
+    mysqli_query($con, $sql);
+}
+
+header("location: table.php");
+exit();
 ?>
